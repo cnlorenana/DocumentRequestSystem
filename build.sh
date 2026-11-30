@@ -1,1 +1,5 @@
-#!/usr/bin/env bashecho set -o errexitecho pip install -r requirements.txtecho python manage.py collectstatic --no-inputecho python manage.py migrate
+#!/usr/bin/env bash
+set -o errexit
+pip install -r requirements.txt
+python manage.py collectstatic --no-input
+python manage.py migrate
