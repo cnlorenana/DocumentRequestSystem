@@ -1,0 +1,221 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ title }} | Document Request System{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+  <a href="{% url 'staff-dashboard' %}" style="color: #FFFFFF !important; font-weight: 700; font-size: 18.4px; text-decoration: none; letter-spacing: 0;">
+    Document Request System
+  </a>
+</h1>
+{% endblock %}
+
+{% block userlinks %}
+  <div class="custom-admin-nav">
+    <a href="{% url 'staff-dashboard' %}">Dashboard</a>
+    <a href="{% url 'staff-dashboard' %}#requestsSection">Requests</a>
+    <a href="/admin/requests_app/documenttype/">Document Types</a>
+    <a href="/admin/requests_app/user/">Students</a>
+    <a href="/admin/">Admin Console</a>
+    <a href="{% url 'staff-logout' %}" onclick="openLogoutModal(event)">Logout</a>
+  </div>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"],
+  [data-theme="auto"] {
+    --primary: #333333 !important;
+    --secondary: #333333 !important;
+    --accent: #333333 !important;
+    --primary-fg: #FFFFFF !important;
+    --body-fg: #212529 !important;
+    --body-bg: #F5F6F8 !important;
+    --body-quiet-color: #6C757D !important;
+    --body-loud-color: #212529 !important;
+    --header-color: #FFFFFF !important;
+    --header-branding-color: #FFFFFF !important;
+    --header-bg: #333333 !important;
+    --header-link-color: #E5E7EB !important;
+    --breadcrumbs-fg: #6C757D !important;
+    --breadcrumbs-link-fg: #333333 !important;
+    --breadcrumbs-bg: #FFFFFF !important;
+    --link-fg: #333333 !important;
+    --link-hover-color: #000000 !important;
+    --link-selected-fg: #333333 !important;
+    --hairline-color: #E9ECEF !important;
+    --border-color: #DEE2E6 !important;
+    --darkened-bg: #F8F9FA !important;
+    --selected-bg: #E9ECEF !important;
+    --selected-row: #F8F9FA !important;
+    --button-fg: #FFFFFF !important;
+    --button-bg: #333333 !important;
+    --button-hover-bg: #1F1F1F !important;
+    --default-button-bg: #333333 !important;
+    --default-button-hover-bg: #1F1F1F !important;
+    --close-button-bg: #6C757D !important;
+    --delete-button-bg: #DC3545 !important;
+    --object-tools-fg: #FFFFFF !important;
+    --object-tools-bg: #333333 !important;
+    --object-tools-hover-bg: #1F1F1F !important;
+  }
+
+  body {
+    background-color: #F5F6F8 !important;
+    color: #212529 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  }
+
+  button.theme-toggle {
+    display: none !important;
+  }
+
+  #header {
+    background: #333333 !important;
+    padding: 16px max(24px, calc((100vw - 1180px) / 2 + 24px)) !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  #branding {
+    float: none !important;
+    margin: 0 !important;
+  }
+
+  #branding h1 {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  #user-tools {
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+  }
+
+  .custom-admin-nav {
+    display: flex !important;
+    align-items: center !important;
+    gap: 22px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .custom-admin-nav a {
+    color: #E5E7EB !important;
+    text-decoration: none !important;
+    font-size: 14.4px !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    border-bottom: none !important;
+    transition: color 0.15s ease !important;
+    font-family: inherit !important;
+  }
+
+  .custom-admin-nav a:hover {
+    color: #FFFFFF !important;
+  }
+
+  div.breadcrumbs {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E9ECEF !important;
+    padding: 10px max(24px, calc((100vw - 1180px) / 2 + 24px)) !important;
+  }
+
+  .module {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.04) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.045) !important;
+    overflow: hidden !important;
+    margin-bottom: 22px !important;
+  }
+
+  .module caption, .module h2 {
+    background: #FFFFFF !important;
+    color: #2B2F36 !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    padding: 16px 20px !important;
+    border-bottom: 1px solid #E9ECEF !important;
+  }
+
+  .module caption a.section:link,
+  .module caption a.section:visited {
+    color: #2B2F36 !important;
+  }
+
+  .module table td, .module table th {
+    padding: 13px 20px !important;
+    border-bottom: 1px solid #F1F3F5 !important;
+  }
+
+  #content-related {
+    background: #FFFFFF !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.045) !important;
+    padding: 6px !important;
+  }
+
+  #content-related .module {
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .button, input[type=submit], input[type=button], .submit-row input, a.button,
+  .object-tools a:link, .object-tools a:visited {
+    background: #333333 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    padding: 8px 16px !important;
+  }
+
+  .button:hover, input[type=submit]:hover,
+  .object-tools a:hover {
+    background: #1F1F1F !important;
+  }
+
+  input[type=text], input[type=password], input[type=email], input[type=number], textarea, select {
+    border: 1px solid #DEE2E6 !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+    background: #FFFFFF !important;
+    color: #212529 !important;
+  }
+</style>
+{% endblock %}
+
+{% block footer %}
+{{ block.super }}
+<div id="logoutModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
+  <div style="background: #FFFFFF; border-radius: 12px; max-width: 400px; width: 100%; padding: 28px 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); border: 1px solid rgba(0, 0, 0, 0.05); text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <h3 style="font-size: 1.15rem; font-weight: 700; color: #212529; margin: 0 0 8px 0;">Confirm Logout</h3>
+    <p style="font-size: 0.9rem; color: #6C757D; margin: 0 0 24px 0;">Are you sure you want to log out?</p>
+    <div style="display: flex; gap: 12px; justify-content: center;">
+      <button type="button" onclick="closeLogoutModal()" style="background: #F1F3F5; color: #333333; border: 1px solid #DEE2E6; border-radius: 8px; padding: 9px 22px; font-size: 0.88rem; font-weight: 600; cursor: pointer;">No</button>
+      <a href="{% url 'staff-logout' %}" style="background: #333333; color: #FFFFFF; border: none; border-radius: 8px; padding: 9px 24px; font-size: 0.88rem; font-weight: 600; text-decoration: none; display: inline-block;">Yes</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openLogoutModal(event) {
+    event.preventDefault();
+    document.getElementById('logoutModal').style.display = 'flex';
+  }
+  function closeLogoutModal() {
+    document.getElementById('logoutModal').style.display = 'none';
+  }
+</script>
+{% endblock %}

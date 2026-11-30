@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Request System — Staff Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #F5F6F8;
+      color: #212529;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Solid Charcoal Top Navbar matching Dashboard & Admin */
+    .top-navbar {
+      background-color: #333333;
+      color: #FFFFFF;
+      padding: 16px 0;
+    }
+
+    .top-navbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .portal-tag {
+      font-size: 0.85rem;
+      color: #E5E7EB;
+      font-weight: 500;
+    }
+
+    /* Centered Login Container */
+    .login-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+    }
+
+    .login-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      max-width: 820px;
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+    }
+
+    /* Left Charcoal Branding Panel */
+    .login-left {
+      background-color: #333333;
+      color: #FFFFFF;
+      width: 44%;
+      padding: 44px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .icon-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .login-left h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .login-left p {
+      font-size: 0.86rem;
+      color: #D1D5DB;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Right Form Panel */
+    .login-right {
+      width: 56%;
+      padding: 44px 42px;
+      background-color: #FFFFFF;
+    }
+
+    .access-pill {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #333333;
+      background-color: #F1F3F5;
+      border: 1px solid #DEE2E6;
+      margin-bottom: 16px;
+    }
+
+    .login-right h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #212529;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .login-subtitle {
+      font-size: 0.88rem;
+      color: #6C757D;
+      margin-bottom: 26px;
+    }
+
+    .form-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #343A40;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      border: 1px solid #CED4DA;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      color: #212529;
+      background-color: #F8F9FA;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .form-control:focus {
+      background-color: #FFFFFF;
+      border-color: #333333;
+      box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.12);
+      outline: none;
+    }
+
+    .btn-charcoal {
+      background-color: #333333;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      width: 100%;
+      margin-top: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-charcoal:hover {
+      background-color: #1F1F1F;
+      color: #FFFFFF;
+    }
+
+    .alert-danger {
+      font-size: 0.84rem;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    @media (max-width: 720px) {
+      .login-card {
+        flex-direction: column;
+      }
+      .login-left,
+      .login-right {
+        width: 100%;
+      }
+      .login-left {
+        padding: 32px 24px;
+      }
+      .login-right {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Charcoal Top Bar -->
+  <header class="top-navbar">
+    <div class="top-navbar-inner">
+      <span class="brand-title">Document Request System</span>
+      <span class="portal-tag">Staff &amp; Admin Portal</span>
+    </div>
+  </header>
+
+  <!-- Centered Split Login Card -->
+  <main class="login-wrapper">
+    <div class="login-card">
+      <!-- Left Charcoal Panel -->
+      <div class="login-left">
+        <div class="icon-circle">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <h2>Registrar Staff Portal</h2>
+        <p>Review student document requests, verify uploaded IDs, and update release statuses in real time.</p>
+      </div>
+
+      <!-- Right Form Panel -->
+      <div class="login-right">
+        <span class="access-pill">Staff &amp; Admin Access</span>
+        <h1>Welcome back</h1>
+        <p class="login-subtitle">Sign in with your staff or administrator credentials.</p>
+
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-danger mb-3" role="alert">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              class="form-control"
+              placeholder="Enter your username"
+              required
+              autofocus
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-charcoal">Sign In to Dashboard</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

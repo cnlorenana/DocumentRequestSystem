@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Request System — Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #F5F6F8;
+      color: #212529;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+    }
+
+    /* Solid Charcoal Top Navbar */
+    .top-navbar {
+      background-color: #333333;
+      color: #FFFFFF;
+      padding: 16px 0;
+    }
+
+    .top-navbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #E5E7EB;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #FFFFFF;
+    }
+
+    /* Main Centered Container */
+    .page-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 60px;
+    }
+
+    .page-header {
+      margin-bottom: 28px;
+    }
+
+    .page-header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #2B2F36;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .page-header p {
+      color: #6C757D;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* Soft-Shadowed White Stat Cards */
+    .stat-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.045);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+      height: 100%;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #495057;
+      margin-bottom: 10px;
+    }
+
+    .stat-number {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #212529;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: #6C757D;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.045);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+      margin-top: 24px;
+    }
+
+    .btn-charcoal {
+      background-color: #333333;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 18px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-charcoal:hover {
+      background-color: #1F1F1F;
+      color: #FFFFFF;
+    }
+
+    /* Clean Table Styling */
+    .table thead th {
+      background-color: #F8F9FA;
+      color: #495057;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-bottom: 1px solid #E9ECEF;
+      padding: 12px 14px;
+    }
+
+    .table tbody td {
+      padding: 13px 14px;
+      font-size: 0.88rem;
+      border-bottom: 1px solid #F1F3F5;
+      vertical-align: middle;
+    }
+
+    .status-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #E9ECEF;
+      color: #333333;
+    }
+
+    .status-tag.SUBMITTED, .status-tag.UNDER_VERIFICATION { background: #FFF3CD; color: #856404; }
+    .status-tag.FOR_PROCESSING { background: #E2E8F0; color: #1E293B; }
+    .status-tag.READY_FOR_RELEASE, .status-tag.RELEASED, .status-tag.APPROVED { background: #D1E7DD; color: #0F5132; }
+    .status-tag.REJECTED { background: #F8D7DA; color: #842029; }
+
+    .filter-input {
+      border: 1px solid #DEE2E6;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      width: 240px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Charcoal Top Navigation Bar -->
+  <header class="top-navbar">
+    <div class="top-navbar-inner">
+      <a href="{% url 'staff-dashboard' %}" class="brand-title">Document Request System</a>
+      <nav class="nav-links">
+        <a href="{% url 'staff-dashboard' %}" class="active">Dashboard</a>
+        <a href="#requestsSection">Requests</a>
+        <a href="/admin/requests_app/documenttype/">Document Types</a>
+        <a href="/admin/requests_app/user/">Students</a>
+        <a href="/admin/">Admin Console</a>
+        <a href="{% url 'staff-logout' %}" onclick="openLogoutModal(event)">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Content -->
+  <main class="page-container">
+    <div class="page-header">
+      <h1>Dashboard</h1>
+      <p>Overview of your student document request system.</p>
+    </div>
+
+    <!-- Row 1: 4 Stat Cards -->
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <div class="stat-label">Total Requests</div>
+          <div class="stat-number">{{ stats.total }}</div>
+          <div class="stat-sub">Submitted requests</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <div class="stat-label">Pending Review</div>
+          <div class="stat-number">{{ stats.pending }}</div>
+          <div class="stat-sub">Awaiting staff action</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <div class="stat-label">In Processing</div>
+          <div class="stat-number">{{ stats.processing }}</div>
+          <div class="stat-sub">Currently being prepared</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <div class="stat-label">Ready / Released</div>
+          <div class="stat-number">{{ stats.ready|add:stats.released }}</div>
+          <div class="stat-sub">Completed or ready for pickup</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Incoming Document Requests Table Card -->
+    <div class="section-card" id="requestsSection">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="mb-0" style="font-size: 1.2rem; font-weight: 700; color: #2B2F36;">Student Document Requests</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <select id="statusFilter" class="form-select form-select-sm" style="width: 175px; border-radius: 6px;">
+            <option value="ALL">All Statuses</option>
+            <option value="SUBMITTED">Submitted</option>
+            <option value="UNDER_VERIFICATION">Under Verification</option>
+            <option value="FOR_PROCESSING">For Processing</option>
+            <option value="READY_FOR_RELEASE">Ready for Release</option>
+            <option value="RELEASED">Released</option>
+            <option value="REJECTED">Rejected</option>
+          </select>
+          <input type="text" id="searchInput" class="filter-input" placeholder="Search student or document..." />
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table mb-0" id="requestsTable">
+          <thead>
+            <tr>
+              <th>Request #</th>
+              <th>Student</th>
+              <th>Document</th>
+              <th>Purpose</th>
+              <th>Status</th>
+              <th>Update Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for req in requests_list %}
+              <tr data-status="{{ req.status|upper }}">
+                <td class="fw-semibold">{{ req.request_number|default:req.id }}</td>
+                <td>
+                  <div class="fw-semibold">{{ req.student.username }}</div>
+                  <div style="font-size: 0.76rem; color: #6C757D;">{{ req.created_at|date:"M d, Y" }}</div>
+                </td>
+                <td>{{ req.document_type.name }}</td>
+                <td style="max-width: 220px;">{{ req.purpose }}</td>
+                <td>
+                  <span class="status-tag {{ req.status|upper }}">{{ req.get_status_display }}</span>
+                </td>
+                <td>
+                  <form method="post" action="{% url 'update-request-web' req.id %}" class="d-flex flex-wrap gap-2 align-items-center">
+                    {% csrf_token %}
+                    <select name="status" class="form-select form-select-sm" style="width: 155px; border-radius: 6px;">
+                      <option value="SUBMITTED" {% if req.status == 'SUBMITTED' %}selected{% endif %}>Submitted</option>
+                      <option value="UNDER_VERIFICATION" {% if req.status == 'UNDER_VERIFICATION' %}selected{% endif %}>Under Verification</option>
+                      <option value="FOR_PROCESSING" {% if req.status == 'FOR_PROCESSING' %}selected{% endif %}>For Processing</option>
+                      <option value="READY_FOR_RELEASE" {% if req.status == 'READY_FOR_RELEASE' %}selected{% endif %}>Ready for Release</option>
+                      <option value="RELEASED" {% if req.status == 'RELEASED' %}selected{% endif %}>Released</option>
+                      <option value="REJECTED" {% if req.status == 'REJECTED' %}selected{% endif %}>Rejected</option>
+                    </select>
+                    <input
+                      type="text"
+                      name="remarks"
+                      placeholder="Remarks..."
+                      class="form-control form-control-sm"
+                      style="width: 150px; border-radius: 6px;"
+                    />
+                    <button type="submit" class="btn-charcoal" style="padding: 5px 12px; font-size: 0.8rem;">Save</button>
+                  </form>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="6" class="text-center py-4 text-muted">No document requests found.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Actions Card -->
+    <div class="section-card">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0" style="font-size: 1.2rem; font-weight: 700; color: #2B2F36;">Recent Actions</h2>
+        <span style="font-size: 0.82rem; color: #6C757D;">Latest staff &amp; system activity</span>
+      </div>
+
+      {% if recent_actions %}
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Item</th>
+                <th>Type</th>
+                <th>User</th>
+                <th>Date &amp; Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for entry in recent_actions %}
+                <tr>
+                  <td>
+                    {% if entry.is_addition %}
+                      <span class="status-tag APPROVED">Added</span>
+                    {% elif entry.is_change %}
+                      <span class="status-tag FOR_PROCESSING">Updated</span>
+                    {% elif entry.is_deletion %}
+                      <span class="status-tag REJECTED">Deleted</span>
+                    {% endif %}
+                  </td>
+                  <td class="fw-semibold">{{ entry.object_repr }}</td>
+                  <td style="color: #6C757D;">{{ entry.content_type.name|capfirst }}</td>
+                  <td>{{ entry.user.username }}</td>
+                  <td style="color: #6C757D; font-size: 0.82rem;">{{ entry.action_time|date:"M d, Y · h:i A" }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-center py-4 text-muted mb-0">No recent actions recorded yet.</p>
+      {% endif %}
+    </div>
+  </main>
+
+  <!-- Logout Confirmation Modal -->
+  <div id="logoutModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #FFFFFF; border-radius: 12px; max-width: 400px; width: 100%; padding: 28px 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); border: 1px solid rgba(0, 0, 0, 0.05); text-align: center;">
+      <h3 style="font-size: 1.15rem; font-weight: 700; color: #212529; margin-bottom: 8px;">Confirm Logout</h3>
+      <p style="font-size: 0.9rem; color: #6C757D; margin-bottom: 24px;">Are you sure you want to log out?</p>
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button type="button" onclick="closeLogoutModal()" style="background: #F1F3F5; color: #333333; border: 1px solid #DEE2E6; border-radius: 8px; padding: 9px 22px; font-size: 0.88rem; font-weight: 600; cursor: pointer;">No</button>
+        <a href="{% url 'staff-logout' %}" style="background: #333333; color: #FFFFFF; border: none; border-radius: 8px; padding: 9px 24px; font-size: 0.88rem; font-weight: 600; text-decoration: none; display: inline-block;">Yes</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rows = Array.from(document.querySelectorAll('#requestsTable tbody tr[data-status]'));
+    const statusFilter = document.getElementById('statusFilter');
+    const searchInput = document.getElementById('searchInput');
+
+    function filterRows() {
+      const status = statusFilter.value;
+      const query = searchInput.value.toLowerCase();
+      rows.forEach(row => {
+        const matchStatus = status === 'ALL' || row.dataset.status === status;
+        const matchText = row.textContent.toLowerCase().includes(query);
+        row.style.display = (matchStatus && matchText) ? '' : 'none';
+      });
+    }
+
+    statusFilter.addEventListener('change', filterRows);
+    searchInput.addEventListener('input', filterRows);
+
+    function openLogoutModal(event) {
+      event.preventDefault();
+      document.getElementById('logoutModal').style.display = 'flex';
+    }
+
+    function closeLogoutModal() {
+      document.getElementById('logoutModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
